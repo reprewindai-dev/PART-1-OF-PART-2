@@ -1,0 +1,6 @@
+{
+  "name": "Veklom Authority Arena",
+  "description": "A runtime enforcement simulation lab for governed agent identities. Configure authority profiles with Autonomy Level, Budget Limits, and delegation depth boundaries, and execute sandbox scenarios under active PGL boundary controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
