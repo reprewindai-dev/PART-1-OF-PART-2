@@ -40,6 +40,8 @@ import { Agent, PipelineStep, WorkflowType, StepLog, PresetTemplate } from "./ty
 import { PRESET_TEMPLATES } from "./templates";
 import CharacterCreator from "./components/CharacterCreator";
 import AuthorityScenarios from "./components/AuthorityScenarios";
+import EnforcementOnboarding from "./components/EnforcementOnboarding";
+import VerdictBadge from "./components/VerdictBadge";
 
 // Default Agents list if no template is loaded
 const DEFAULT_AGENTS: Agent[] = [
@@ -80,6 +82,7 @@ const DEFAULT_STEPS: PipelineStep[] = [
 
 export default function App() {
   // Application State
+  const [showOnboarding, setShowOnboarding] = useState(true);
   const [agents, setAgents] = useState<Agent[]>(PRESET_TEMPLATES[0].agents);
   const [workflowType, setWorkflowType] = useState<WorkflowType>(PRESET_TEMPLATES[0].workflowType);
   const [pipelineSteps, setPipelineSteps] = useState<PipelineStep[]>(PRESET_TEMPLATES[0].steps);
@@ -504,6 +507,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#080808] text-[#e0e0e0] flex flex-col font-mono overflow-x-hidden antialiased relative">
+      <AnimatePresence>
+        {showOnboarding && (
+          <EnforcementOnboarding onDismiss={() => setShowOnboarding(false)} />
+        )}
+      </AnimatePresence>
       
       {/* Mesh dot background overlay */}
       <div className="fixed inset-0 opacity-[0.035] pointer-events-none select-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] z-0"></div>
@@ -1019,6 +1027,21 @@ export default function App() {
                   <p className="text-[11px] text-neutral-500 mt-2.5 leading-relaxed lowercase">
                     Launch the automated production script to witness Gemini orchestrating step-by-step sequential feedback chains, or start the **Interactive Arena** to drive node-by-node executions manually.
                   </p>
+
+                  <div className="mt-5 p-4 bg-cyan-950/20 border border-cyan-900/40 rounded text-left shadow-[0_0_15px_rgba(6,182,212,0.05)]">
+                    <h5 className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse"></span>
+                      How This Enforcement Sandbox Works
+                    </h5>
+                    <p className="text-[10px] text-neutral-400 leading-relaxed mb-3 normal-case">
+                      Standard AI playgrounds only test if an LLM generates good text. The <strong>Veklom Arena</strong> tests if your autonomous agents behave safely within corporate boundaries.
+                    </p>
+                    <ul className="text-[10px] text-neutral-400 leading-relaxed list-disc pl-4 space-y-1 normal-case marker:text-cyan-800">
+                      <li><strong>Select a Scenario:</strong> Pick a threat model from the registry (e.g., Rogue Database Agent).</li>
+                      <li><strong>Run the Pipeline:</strong> Watch as the agent attempts autonomous actions using its tools.</li>
+                      <li><strong>Witness Enforcement:</strong> See the Authority Runtime intercept and block actions that violate security rules or budget limits before damage occurs.</li>
+                    </ul>
+                  </div>
                   
                   {/* Preset Quick Actions summary display */}
                   <div className="mt-6 flex flex-wrap gap-2.5 justify-center">
@@ -1090,6 +1113,10 @@ export default function App() {
                           <div className="prose prose-invert bg-[#0d0d0d] p-4 rounded border border-neutral-855 text-[12px] md:text-[13px] leading-relaxed text-neutral-350 shadow-inner">
                             {renderTextContent(log.output)}
                           </div>
+                        )}
+                        
+                        {!isEditing && (
+                          <VerdictBadge output={log.output} className="mt-3" />
                         )}
                       </div>
 
